@@ -1,0 +1,24 @@
+---
+import ProjectOrbit from '../components/ProjectOrbit.astro';
+import { projects } from '../data/projects';
+import '../styles/home.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="KITAHA，收集我做的小工具、小游戏和一些实验。" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <title>KITAHA</title>
+  </head>
+  <body>
+    <main aria-label="KITAHA">
+      <ProjectOrbit projects={projects} />
+    </main>
+    <script>
+      import '../scripts/home.js';
+    </script>
+  </body>
+</html>

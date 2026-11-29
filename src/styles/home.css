@@ -1,0 +1,9 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  background: linear-gradient(180deg, #f3f5f8, #e4e7ea 55%, #c6c9ce);
+  color: #202733;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }

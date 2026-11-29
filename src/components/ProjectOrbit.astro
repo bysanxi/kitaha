@@ -1,0 +1,84 @@
+---
+import type { projects } from '../data/projects';
+
+interface Props {
+  projects: typeof projects;
+}
+
+const { projects: entries } = Astro.props;
+const stoneHues = entries.map(({ stoneHue }) => stoneHue);
+---
+
+<section class="observatory" aria-label="项目轨道">
+  <div class="stage" data-orbit>
+    <canvas data-scene data-stone-hues={JSON.stringify(stoneHues)} aria-hidden="true"></canvas>
+    <h1 class="brand" aria-label="KITAHA">
+      <canvas class="stream" data-stream aria-hidden="true"></canvas>
+      <svg class="wordmark" viewBox="0 0 134 56" aria-hidden="true" focusable="false">
+        <rect width="56" height="56" fill="#293fd2" />
+        <!-- All six letters share the cap line at 15 and the baseline at 41. -->
+        <g fill="white" transform="translate(4 0) skewX(-8)">
+          <path d="M9 15H12V28L24 15H28L17 27L26 38H29V15H49V18H41V41H38V18H32V41H24L15 29L12 32V41H9Z" />
+        </g>
+        <g fill="#17191d" fill-rule="evenodd">
+          <path id="kitaha-a" d="M60 41L70 15H74L84 41H80.4L77.5 33H66.5L63.6 41ZM67.6 30H76.4L72 18Z" />
+          <path d="M87 15H90.4V26H103.6V15H107V41H103.6V29H90.4V41H87Z" />
+          <use href="#kitaha-a" x="50" />
+        </g>
+      </svg>
+    </h1>
+  </div>
+</section>
+
+<style>
+  .observatory {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    position: relative;
+    min-height: 100svh;
+    padding-block: 12px 48px;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100%, 760px);
+    height: min(calc(100svh - 60px), clamp(365px, 55vw, 570px));
+    min-height: 210px;
+  }
+
+  .stage[data-ready] { translate: -8vw -3.4svh; }
+
+  @media (min-width: 760px) {
+    .stage[data-ready] { translate: -8.8vw -3.4svh; }
+  }
+
+  .stage [data-scene] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .brand {
+    --tile: clamp(32px, 5.5vw, 56px);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .stream { width: clamp(58px, 16vw, 174px); height: var(--tile); }
+  .wordmark {
+    display: block;
+    margin-left: -1.5px;
+    height: var(--tile);
+    width: auto;
+    flex: none;
+  }
+</style>
